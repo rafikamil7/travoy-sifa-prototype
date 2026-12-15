@@ -45,4 +45,18 @@ Belum ada validasi lapangan, wawancara peserta aktual, uji perangkat fisik, Safa
 
 ## Status hosting
 
-Repository private berhasil dibuat. Aktivasi GitHub Pages dari private repository ditolak GitHub dengan HTTP 422: “Your current plan does not support GitHub Pages for this repository.” Source tetap private. Workflow deploy dikondisikan pada repository variable `PAGES_ENABLED=true`; validasi dapat berjalan tanpa publikasi website. Perubahan menjadi publik memerlukan keputusan pemilik.
+Repository private berhasil dibuat. Aktivasi GitHub Pages dari private repository ditolak GitHub dengan HTTP 422: “Your current plan does not support GitHub Pages for this repository.” Pemilik kemudian memberi persetujuan eksplisit untuk membuat repository dan website publik pada 15 Desember 2026. Visibilitas diubah ke public, Pages diaktifkan dengan source GitHub Actions, dan `PAGES_ENABLED=true`.
+
+## Deployment dan pemeriksaan situs publik
+
+[Deployment 49496583625](https://github.com/rafikamil7/travoy-sifa-prototype/actions/runs/49496583625) berhasil: validasi 38 detik dan deploy 9 detik.
+
+Live URL: https://rafikamil7.github.io/travoy-sifa-prototype/
+
+Pemeriksaan Chrome langsung pada situs publik mengonfirmasi HTTP 200, sembilan layar dapat diakses, tanpa overflow pada 320/390/1440 px, draft tidak bocor ke DMS, sinkronisasi antartab, delay 35 menit menghasilkan total 115 menit, dan penyelesaian pekerjaan mengembalikan total 80 menit. Tidak ada error JavaScript atau respons HTTP gagal dalam pemeriksaan tersebut. Konteks browser pengujian terpisah; perubahan simulasi tidak memengaruhi browser pengunjung lain.
+
+Jalankan ulang pemeriksaan deployment (memerlukan Chrome pada macOS, atau Chromium Playwright jika `CI=true`):
+
+```bash
+node scripts/live-check.mjs https://rafikamil7.github.io/travoy-sifa-prototype/
+```

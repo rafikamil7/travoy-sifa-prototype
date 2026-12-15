@@ -6,7 +6,9 @@ Prototipe fungsional pengembangan fitur Travoy untuk membantu pengguna mengantis
 
 Repository: https://github.com/rafikamil7/travoy-sifa-prototype
 
-**Status delivery:** source private. GitHub menolak aktivasi Pages pada repository private dengan HTTP 422 karena paket akun. Live prototype belum dipublikasikan. Workflow deployment disiapkan tetapi menunggu dukungan Pages dan pengaktifan variabel `PAGES_ENABLED=true`. Jangan mengubah visibilitas repository tanpa persetujuan pemilik.
+**Live prototype:** https://rafikamil7.github.io/travoy-sifa-prototype/
+
+**Status delivery:** repository dan website publik dengan persetujuan eksplisit pemilik pada 15 Desember 2026. GitHub Pages berhasil diterbitkan melalui GitHub Actions; `PAGES_ENABLED=true`. [Workflow deployment yang berhasil](https://github.com/rafikamil7/travoy-sifa-prototype/actions/runs/49496583625).
 
 ## Problem statement
 
