@@ -1,6 +1,6 @@
 # Pemeriksaan prototipe
 
-Validasi dilakukan 15 Desember 2026 pada macOS menggunakan Google Chrome melalui Playwright. Hasil ini memvalidasi perilaku perangkat lunak, bukan pemahaman pengguna atau dampak lalu lintas aktual.
+Validasi dilakukan 15 Desember 2026 pada macOS menggunakan Google Chrome dan pada GitHub Actions Linux menggunakan Chromium melalui Playwright. Hasil ini memvalidasi perilaku perangkat lunak, bukan pemahaman pengguna atau dampak lalu lintas aktual.
 
 ## Hasil
 
@@ -20,6 +20,12 @@ Validasi dilakukan 15 Desember 2026 pada macOS menggunakan Google Chrome melalui
 - LocalStorage korup: fallback seed lulus.
 - Audit source: tidak ditemukan credential, API key, private key atau data operasional internal pada source/aset yang akan diunggah.
 - Pemeriksaan visual: Beranda desktop 1440 px, Beranda seluler 390 px, dashboard operator seluler; teks dan navigasi ditinjau langsung dari screenshot.
+
+## Verifikasi CI GitHub
+
+[Workflow validasi 368aef6](https://github.com/rafikamil7/travoy-sifa-prototype/actions/runs/49495433499) selesai **success** pada 15 Desember 2026. `npm ci`, enam unit tests, tujuh browser tests, build produksi, dan upload Pages artifact semuanya lulus. Deployment dilewati karena `PAGES_ENABLED` belum diaktifkan.
+
+Run CI pertama menemukan overflow 34 px pada form operator 320 px di Linux. Perbaikan membuat grid dan label dapat menyusut serta menumpuk field pada layar terkecil. Run CI di atas memverifikasi perbaikannya; tidak ada overflow pada empat viewport yang diuji.
 
 ## Jalankan ulang
 
