@@ -4027,3 +4027,149 @@ main:focus {
     color: #8492a9;
   }
 }
+.before-scene {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 30px;
+  padding: 30px;
+  overflow: hidden;
+}
+.before-content > .icon-box {
+  display: flex;
+  margin: 24px 0;
+}
+.before-content > h2 {
+  font-size: 30px;
+  margin: 15px 0;
+}
+.before-content > p {
+  font-size: 13px;
+  color: #73819a;
+}
+.before-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 27px 0;
+}
+.before-stats small {
+  display: block;
+  color: #8996aa;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.before-stats strong {
+  display: block;
+  font-size: 29px;
+  color: #294a8d;
+  margin-top: 8px;
+}
+.before-image {
+  width: 100%;
+  height: 100%;
+  max-height: 450px;
+  min-height: 300px;
+  object-fit: cover;
+  object-position: 40% center;
+  border-radius: 12px;
+}
+.before-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5fd;
+  border-radius: 15px;
+  color: #3a60b0;
+  gap: 22px;
+}
+.before-clock > strong {
+  font-size: 60px;
+  letter-spacing: -3px;
+}
+.before-clock > span {
+  font-size: 13px;
+  color: #788fb8;
+}
+@media (max-width: 980px) {
+  .before-scene {
+    grid-template-columns: 1fr;
+  }
+  .before-clock {
+    padding: 25px;
+    gap: 12px;
+  }
+  .before-clock > svg {
+    width: 55px;
+    height: 55px;
+  }
+  .before-clock > strong {
+    font-size: 42px;
+  }
+  .before-image {
+    height: 240px;
+    min-height: 0;
+  }
+  .before-content > h2 {
+    font-size: 26px;
+  }
+}
+@media (max-width: 720px) {
+  .before-scene {
+    padding: 23px;
+    gap: 23px;
+  }
+  .before-content > h2 {
+    font-size: 25px;
+  }
+  .before-content > .icon-box {
+    margin: 20px 0;
+  }
+  .before-content > p {
+    font-size: 12px;
+  }
+  .before-stats {
+    gap: 10px;
+  }
+  .before-stats strong {
+    font-size: 25px;
+  }
+  .before-stats small {
+    font-size: 8px;
+  }
+  .before-image {
+    height: 200px;
+  }
+  .before-clock {
+    display: none;
+  }
+}
+/* Native date/time controls differ across operating systems. Keep grid tracks shrinkable. */
+label {
+  min-width: 0;
+}
+.form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+input[type="datetime-local"],
+input[type="date"],
+input[type="time"] {
+  max-width: 100%;
+}
+@media (max-width: 370px) {
+  .operator-form .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .operator-metrics {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .operator-metrics .card {
+    min-width: 0;
+  }
+  .operator-metrics strong.small-strong {
+    font-size: 11px;
+  }
+  .operator-form .validation-status {
+    flex-wrap: wrap;
+  }
+}

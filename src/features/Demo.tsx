@@ -54,10 +54,12 @@ export default function Demo({
   go,
   onClose,
   onReset,
+  onSceneChange,
 }: {
   go: (p: Page) => void;
   onClose: () => void;
   onReset: () => void;
+  onSceneChange: (step: number) => void;
 }) {
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -68,6 +70,7 @@ export default function Demo({
   useEffect(() => {
     store.saveTrip({ choice: step >= 3 ? "early" : "original" });
     go(scenes[step].page);
+    onSceneChange(step);
   }, [step]);
   useEffect(() => {
     if (!playing) return;

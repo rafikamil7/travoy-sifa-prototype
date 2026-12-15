@@ -31,6 +31,7 @@ import Driving from "./pages/Driving";
 import Testing from "./pages/Testing";
 import About from "./pages/About";
 import Demo from "./features/Demo";
+import BeforeScene from "./features/BeforeScene";
 import DmsBoard from "./components/DmsBoard";
 import { Badge, Modal, Title } from "./components/ui";
 const nav = [
@@ -54,6 +55,7 @@ export default function App() {
   const [page, setPage] = useState<Page>(hashPage);
   const [menu, setMenu] = useState(false);
   const [demo, setDemo] = useState(false);
+  const [demoScene, setDemoScene] = useState(0);
   const [service, setService] = useState("");
   const [reset, setReset] = useState(false);
   const [clock, setClock] = useState(new Date());
@@ -90,6 +92,7 @@ export default function App() {
       : (nav.find((n) => n.page === page)?.label ?? "Beranda");
   function startDemo() {
     store.reset();
+    setDemoScene(0);
     setDemo(true);
     go("planner");
   }
@@ -233,14 +236,18 @@ export default function App() {
               service={setService}
             />
           )}{" "}
-          {(page === "planner" || page === "recommendation") && (
-            <Planner
-              trip={state.trip}
-              events={events}
-              go={go}
-              recommendation={page === "recommendation"}
-            />
-          )}{" "}
+          {demo && demoScene < 2 && (
+            <BeforeScene step={demoScene} trip={state.trip} events={events} />
+          )}
+          {(page === "planner" || page === "recommendation") &&
+            !(demo && demoScene < 2) && (
+              <Planner
+                trip={state.trip}
+                events={events}
+                go={go}
+                recommendation={page === "recommendation"}
+              />
+            )}{" "}
           {page === "alerts" && (
             <Alerts trip={state.trip} events={events} go={go} />
           )}{" "}
@@ -344,6 +351,7 @@ export default function App() {
       </nav>
       {demo && (
         <Demo
+          onSceneChange={setDemoScene}
           go={go}
           onClose={() => setDemo(false)}
           onReset={() => setReset(true)}
